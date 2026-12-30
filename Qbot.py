@@ -847,7 +847,7 @@ def main(rev):
     global objdict
     user_api,user_chat_model,user_key,add_data=choose_model()
     try:
-        if not os.path.exists("./user/{role}/all/I_memory.txt"):
+        if not os.path.exists(f"./user/{role}/all/I_memory.txt"):
             try:
                 os.makedirs(f"./user/{role}/all")
             except:
@@ -2452,9 +2452,9 @@ while 1:
             pass
         try:
             msface_summary = rev["message"][0]["data"]["summary"].replace("[","").replace("]","")
-            if len(msface_data)>1:
-                msface_url = rev["message"][0]["data"]["url"]
-                msface_data = requests.get(msface_url)
+            msface_url = rev["message"][0]["data"]["url"]
+            msface_data = requests.get(msface_url)
+            if len(msface_data.content) > 1:
                 if not os.path.exists(f"./data/msface/{msface_summary}"):
                     os.makedirs(f"./data/msface/{msface_summary}")
                 msface_list = os.listdir(f"./data/msface/{msface_summary}")
